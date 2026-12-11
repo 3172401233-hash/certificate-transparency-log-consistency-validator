@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certificate-transparency-log-consistency-validator"
+version = "0.1.0"
+description = "Deterministic multi-CT-log SCT and inclusion-proof consistency validator"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Agent" }]
+dependencies = []
+
+[project.scripts]
+ct-log-consistency-validator = "ct_log_consistency_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ct_log_consistency_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
